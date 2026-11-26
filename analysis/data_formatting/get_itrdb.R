@@ -11,6 +11,8 @@ if(length(grep("victor", getwd())) > 0){
   setwd("/home/victor/projects/decoupleddynamics/analysis")
 } else if(length(grep("Ken", getwd()) > 0)){
   setwd("/Users/Ken Michiko Samson/Documents/Temporal Ecology Lab/decoupleddynamics/analysis")
+} else if(length(grep("ksamson", getwd())) > 0){
+  setwd("/home/ksamson/decoupleddynamics/analysis")
 }
 
 library(xml2)
@@ -44,7 +46,7 @@ for(i in 1:length(itrdb_url)){
   #                                                 "mo.rwl", "ny.rwl", "ok.rwl",
   #                                                 "pa.rwl", "tn.rwl")))]
   
-  for(j in 1201:length(filenames)){
+  for(j in 1:length(filenames)){
     template_file <- gsub("\\.rwl", "-rwl-noaa.txt", filenames[j])
     
     id <- gsub("\\.rwl", "", filenames[j])
