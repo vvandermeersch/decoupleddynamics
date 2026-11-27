@@ -11,6 +11,10 @@ if(length(grep("victor", getwd())) > 0){
   setwd("/home/victor/projects/decoupleddynamics/analysis")
 } else if(length(grep("Ken", getwd()) > 0)){
   setwd("/Users/Ken Michiko Samson/Documents/Temporal Ecology Lab/decoupleddynamics/analysis")
+} else if(length(grep("ksamson", getwd())) > 0){
+  setwd("/home/ksamson/decoupleddynamics/analysis")
+} else if(length(grep("kmsamson", getwd())) > 0){
+  setwd("/home/kmsamson/decoupleddynamics/analysis")
 }
 
 files <- list.files("../data/ITRDB", full.names = TRUE)
@@ -20,27 +24,36 @@ file_name <- unname(sapply(files, function(x){return(regmatches(x, regexec("/([^
 rwref <- list()
 counter <- 0
 
+print(length(files))
 for(i in 1:length(files)){
+  if((i %% 100) == 0){print(i)}
   file_lines <- readLines(files[i])
   
-  ids <- sapply(4:length(file_lines), function(x){return(substr(file_lines[x], 1, 8))})
+  ids <- sapply(7:length(file_lines), function(x){return(substr(file_lines[x], 1, 8))})
   unique_ids <- unique(ids)
-  unique_ids <- unique_ids[which(unique_ids != "        ")]
-  unique_ids_nospace <- unique(sapply(ids, function(x){paste0(strsplit(x, " ")[[1]], collapse = "")}))
-  unique_ids_nospace <- unique_ids_nospace[which(unique_ids != "        ")]
-  unique_char <- sapply(unique_ids_nospace, nchar)
+  unique_ids_no_trail <- sapply(unique_ids, function(x){
+    id_str <- strsplit(x, " ")[[1]]
+    if(length(id_str) == 0){return(NA)}
+    id_comp_len <- sapply(id_str, nchar)
+    idx_w_char <- which(id_comp_len > 0)
+    if(length(idx_w_char) == 0){return(NA)}
+    return(paste0(id_str[1:idx_w_char[length(idx_w_char)]], collapse = " "))
+    })
+  unique_ids <- unique_ids[which(!is.na(unique_ids_no_trail))]
+  unique_ids_no_trail <- unique_ids_no_trail[which(!is.na(unique_ids_no_trail))]
+  unique_char <- sapply(unique_ids_no_trail, nchar)
   
   id_sizes <- sort(unique(unique_char), decreasing = TRUE)
   
   for(j in 1:length(id_sizes)){
     same_size_idxs <- which(unique_char == id_sizes[j])
-    trunc_ids <- sapply(unique_ids_nospace[same_size_idxs], function(x){return(substr(x, 1, id_sizes[j] - 1))})
-    maybe_core_ids <- sapply(unique_ids_nospace[same_size_idxs], function(x){return(substr(x, id_sizes[j], id_sizes[j]))})
+    trunc_ids <- sapply(unique_ids_no_trail[same_size_idxs], function(x){return(substr(x, 1, id_sizes[j] - 1))})
+    maybe_core_ids <- sapply(unique_ids_no_trail[same_size_idxs], function(x){return(substr(x, id_sizes[j], id_sizes[j]))})
     
     maybe_tree_ids <- unique(trunc_ids)
     for(k in 1:length(maybe_tree_ids)){
       cores_same_tree <- which(trunc_ids == maybe_tree_ids[k])
-      tree_core_id <- unique_ids_nospace[same_size_idxs[cores_same_tree]]
+      tree_core_id <- unique_ids_no_trail[same_size_idxs[cores_same_tree]]
       if(length(cores_same_tree) == 1){
         tree_id <- tree_core_id
         core_id <- NA

@@ -13,6 +13,8 @@ if(length(grep("victor", getwd())) > 0){
   setwd("/Users/Ken Michiko Samson/Documents/Temporal Ecology Lab/decoupleddynamics/analysis")
 } else if(length(grep("ksamson", getwd())) > 0){
   setwd("/home/ksamson/decoupleddynamics/analysis")
+} else if(length(grep("kmsamson", getwd())) > 0){
+  setwd("/home/kmsamson/decoupleddynamics/analysis")
 }
 
 library(xml2)
