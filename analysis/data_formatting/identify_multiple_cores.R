@@ -21,7 +21,7 @@ files <- list.files("../data/ITRDB", full.names = TRUE)
 files <- files[grepl(files, pattern = '*.rwl$')]
 file_name <- unname(sapply(files, function(x){return(regmatches(x, regexec("/([^/\\.]*)\\.rwl", x))[[1]][2])}))
 
-rwref <- list()
+tree_core_ids <- list()
 counter <- 0
 
 print(length(files))
@@ -70,10 +70,17 @@ for(i in 1:length(files)){
       )
       
       counter <- counter + 1
-      rwref[[counter]] <- ref
+      tree_core_ids[[counter]] <- ref
     }
   }
 }
+tree_core_ids <- do.call(rbind, tree_core_ids)
 
-rwref <- do.call(rbind, rwref)
-write.csv(rwref, "../data/ITRDB/_rw_summary.csv", row.names = FALSE)
+if(file.exists("output/formatted_data/tree_core_ids.csv")){
+  ids_w_units <- read.csv("output/formatted_data/tree_core_ids.csv")
+  ids_w_units[["tree_id"]] <- tree_core_ids[["tree_id"]]
+  ids_w_units[["core_id"]] <- tree_core_ids[["core_id"]]
+  write.csv(ids_w_units, "output/formatted_data/tree_core_ids.csv", row.names = FALSE)
+} else {
+  write.csv(tree_core_ids, "output/formatted_data/tree_core_ids.csv", row.names = FALSE)
+}
