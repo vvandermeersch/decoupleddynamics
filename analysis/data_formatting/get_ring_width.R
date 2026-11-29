@@ -19,6 +19,7 @@ if(length(grep("victor", getwd())) > 0){
 
 dref <- read.csv("../data/ITRDB/_summary.csv")
 coreref <- read.csv("output/formatted_data/tree_core_ids.csv")
+subset_years <- 2001:2026
 
 time_units <- dref[["time_unit"]]
 coreref[["ring_width_raw_units"]] <- NA
@@ -29,7 +30,8 @@ files <- paste0("../data/ITRDB/", file_names, ".rwl")
 rw <- list()
 counter <- 0
 for(i in 1:length(file_names)){
-# for(i in 1:2){
+# try <- seq(0, 700, 50) + 1
+# for(i in try){
   if((i %% 50) == 0){print(i)}
   file_lines <- readLines(files[i])
   collection_tree_cores_idxs <- which(coreref[["file_name"]] == file_names[i])
@@ -73,18 +75,20 @@ for(i in 1:length(file_names)){
     
     coreref[collection_tree_cores_idxs[j], "ring_width_raw_units"] <- raw_units
     for(k in 1:length(years)){
-      rw_entry <- data.frame("file_name" = file_names[i],
-                             "tree_core_id" = coreref[collection_tree_cores_idxs[j], "tree_core_id"],
-                             "year" = years[k],
-                             "ring_width_mm" = rw_data[k])
-      counter <- counter + 1
-      rw[[counter]] <- rw_entry
+      if(years[k] %in% subset_years){
+        rw_entry <- data.frame("file_name" = file_names[i],
+                               "tree_core_id" = coreref[collection_tree_cores_idxs[j], "tree_core_id"],
+                               "year" = years[k],
+                               "ring_width_mm" = rw_data[k])
+        counter <- counter + 1
+        rw[[counter]] <- rw_entry
+      }
     }
   }
 }
 rw <- do.call(rbind, rw)
-write.csv(coreref, "output/formatted_data/tree_core_ids.csv", row.names = FALSE)
-write.csv(rw, "output/formatted_data/rw.csv", row.names = FALSE)
+# write.csv(coreref, "output/formatted_data/tree_core_ids.csv", row.names = FALSE)
+write.csv(rw, "output/formatted_data/rw_since_2001.csv", row.names = FALSE)
 
 # yrs <- 1896:2025
 # 

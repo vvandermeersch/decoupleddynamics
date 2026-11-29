@@ -89,7 +89,7 @@ for(i in 1:length(itrdb_url)){
               "tree_species_code" = species_code,
               "common_name" = common_name,
               "northernmost_latitude" = north,
-              "southermost_latitude" = south,
+              "southernmost_latitude" = south,
               "westernmost_longitude" = west,
               "easternmost_longitude" = east,
               "elevation (m)" = alt,
