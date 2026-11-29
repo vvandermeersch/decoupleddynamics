@@ -69,7 +69,7 @@ for(i in 1:length(file_names)){
     }
     
     years <- first_year:last_year
-    if(time_units[i] == "cat yr BP"){
+    if(time_units[i] == "cal yr BP"){
       years <- 1950 - years
     }
     
