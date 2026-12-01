@@ -1,3 +1,6 @@
+// one width before the peak ("spring") and one after ("autumn")
+// and the autumn shape is a generalized gaussian (idea from Mike, in my black notebook)
+// this allows som flexibility, closer to a plateau after peak day
 
 functions {
   
@@ -106,7 +109,6 @@ transformed parameters {
       
       // spring half (SOS to peak) + autumn half (peak to EOS)
       real AUC_spring = gpp0[s] * (peakday[sy] - SOS[sy]) + gamma[sy] * width_s[sy] * sqrt(2 * pi()) * (0.5 - normal_cdf(SOS[sy] | peakday[sy], width_s[sy]));
-      
       real AUC_fall = gpp0[s] * (EOS[sy] - peakday[sy]) + gamma[sy] * width_a[sy] * pow(2, 1 + 1 / lambda_a[sy]) * tgamma(1 + 1 / lambda_a[sy]) * (gen_norm_cdf(EOS[sy] | peakday[sy], width_a[sy], lambda_a[sy]) - 0.5);
 
       AUC[sy] = AUC_spring + AUC_fall;
