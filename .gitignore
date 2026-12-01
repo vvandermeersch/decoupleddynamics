@@ -27,7 +27,10 @@
 *.DS_Store
 
 /notposting
+/notpush
 /archive
 
 /data/xbase
 /analysis/output/formatted_data/rw_big.csv
+
+
