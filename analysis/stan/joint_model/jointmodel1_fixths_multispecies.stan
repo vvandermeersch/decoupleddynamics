@@ -273,7 +273,7 @@ model {
     matrix[N_years_pertree[t], N_years_pertree[t]] L_cov_tree = block(L_cov[species_id], 1, 1, N_years_pertree[t], N_years_pertree[t]);
 
     vector[N_years_pertree[t]] mu = alpha[stand_id] +
-    beta_gsl[species_id] * (gsl_est[stand_year_idxs_tree] - gsl0)// +
+    beta_gsl[species_id] * (gsl_est[stand_year_idxs_tree] - gsl0); // +
     // beta_auc[species_id] * (auc_est[stand_year_idxs_tree] - auc0);
 
     log_rw_obs[tree_idxs] ~ multi_normal_cholesky(mu, L_cov_tree);
@@ -296,7 +296,7 @@ generated quantities {
     int species_id = species_idxs[t];
 
     vector[N_years_pertree[t]] mu = alpha[stand_id] +
-    beta_gsl[species_id] * (gsl_est[stand_year_idxs_tree] - gsl0) // +
+    beta_gsl[species_id] * (gsl_est[stand_year_idxs_tree] - gsl0); // +
     // beta_auc[species_id] * (auc_est[stand_year_idxs_tree] - auc0);
 
     vector[N_years_pertree[t]] log_rw = gp_pred_rng(years_tree, log_rw_obs[tree_idxs], years_tree,
